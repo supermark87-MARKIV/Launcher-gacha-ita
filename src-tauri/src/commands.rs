@@ -847,6 +847,27 @@ pub async fn report_ui_error(message: String) {
     log::error!("{}", ui_error_line(&message));
 }
 
+/// Scarica una copertina e ne dà il percorso, da usare come sfondo proprio.
+/// Sta accanto alla configurazione: la cache delle immagini si svuota da sola.
+/// `minimo` scarta le miniature, che a tutto schermo si vedrebbero sgranate.
+#[tauri::command]
+pub async fn scarica_copertina(app: AppHandle, url: String, minimo: u64) -> Result<String, String> {
+    const MASSIMO: u64 = 15 * 1024 * 1024;
+    let dir = config::config_dir(&app)?.join("copertine");
+    blocking(move || {
+        std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+        let file = crate::images::fetch_into(&dir, &url, MASSIMO)?;
+        let immagine = file.extension().and_then(|e| e.to_str()).is_some_and(|e| matches!(e, "jpg" | "png" | "webp"));
+        let peso = std::fs::metadata(&file).map(|m| m.len()).unwrap_or(0);
+        if !immagine || peso < minimo {
+            let _ = std::fs::remove_file(&file);
+            return Err("non adatta".to_string());
+        }
+        Ok(file.to_string_lossy().into_owned())
+    })
+    .await
+}
+
 /// Testo di una pagina https, per cercarvi la versione di una traduzione.
 #[tauri::command]
 pub async fn leggi_pagina(url: String) -> Result<String, String> {

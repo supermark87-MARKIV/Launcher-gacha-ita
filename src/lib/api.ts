@@ -39,6 +39,7 @@ export const api = {
     await openUrl(url);
   },
 
+  scaricaCopertina: (url: string, minimo: number) => invoke<string>("scarica_copertina", { url, minimo }),
   leggiPagina: (url: string) => invoke<string>("leggi_pagina", { url }),
   esaminaTraduzione: (gameId: string, zip: string, cartella: string) => invoke<string[]>("esamina_traduzione", { gameId, zip, cartella }),
   scaricaTraduzione: (gameId: string, url: string, cartella: string, nome: string | null, percorsi: string[]) =>

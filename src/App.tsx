@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import AvvisoTraduzioni, { useControlloTraduzioni } from "./components/AvvisoTraduzioni";
+import { useCopertine } from "./lib/copertine";
 import { useAggiornaFeed } from "./lib/feed";
 import { listen } from "@tauri-apps/api/event";
 import { api } from "./lib/api";
@@ -111,6 +112,7 @@ export default function App() {
     }
     void refreshHub();
   }, [refreshHub]);
+  useCopertine(games, hub, () => void load());
 
   // Фоны Epic докачиваются после запуска, и Rust сообщает об этом событием.
   // Подписка регистрируется асинхронно, а Tauri не копит события для тех, кто

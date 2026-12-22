@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { api } from "../../lib/api";
+import { mettiCopertina } from "../../lib/copertine";
 import { aggiungiLista, giocoPerNome, linkValido, salvaGioco, togliLista, useMio } from "../../lib/mio";
 import { useT } from "../../i18n";
 import { errorText } from "../../i18n/errors";
@@ -29,6 +30,14 @@ export function DatiMiei({ game, hub }: { game: GameView; hub: HubGame | undefin
   const [premio, setPremio] = useState("");
   const [msg, setMsg] = useState("");
   const codici = mio?.codici ?? [];
+  const [cerco, setCerco] = useState(false);
+
+  const copertina = async () => {
+    setCerco(true);
+    setMsg(x.cercoCopertina);
+    setMsg((await mettiCopertina(game, mio, hub).catch(() => false)) ? x.copertinaMessa : x.copertinaNo);
+    setCerco(false);
+  };
 
   return (
     <div className="extra-form">
@@ -53,6 +62,9 @@ export function DatiMiei({ game, hub }: { game: GameView; hub: HubGame | undefin
             {x.scarica}
           </button>
         )}
+        <button type="button" className="button" disabled={cerco} onClick={() => void copertina()}>
+          {mio?.copertina?.url ? x.altraCopertina : x.copertina}
+        </button>
         <span role="status">{msg}</span>
       </div>
       <h3 className="extra-title">{x.codici}</h3>

@@ -48,6 +48,8 @@ export interface HubGame {
   /** Шаблон с подстановкой {code}. Отсутствует у игр без веб-погашения. */
   redeemUrl?: string | null;
   siteUrl?: string;
+  /** Sfondo ufficiale di HoYoPlay, se i dati ce l'hanno. */
+  background?: unknown;
   /** Sito della traduzione italiana. */
   tradUrl?: string;
   /** La patch ha un suo installer: istruzioni al posto del pulsante per lo ZIP. */
@@ -58,7 +60,7 @@ export interface HubGame {
   tradRepo?: string;
   /** Un solo file da scaricare; `{tag}` è la versione pubblicata su GitHub. */
   tradFile?: { url: string; nome: string; percorsi: string[] };
-  match?: { folderNames?: string[] };
+  match?: { folderNames?: string[]; steamAppIds?: number[] };
   /** Текущий фон официального лаунчера: картинка и, если есть, видео. */
   background?: { image: string; video?: string };
   /** Официальные соцсети игры по языкам интерфейса, в порядке показа. Нет

@@ -15,6 +15,8 @@ export interface MioGioco {
   installata?: boolean;
   /** Ultima versione letta sul sito, da dove e quando (unix). */
   vista?: { url: string; ver: string | null; il: number; tag?: string; zip?: string };
+  /** Copertina presa online: indirizzo usato e quando si è cercato (unix). */
+  copertina?: { url: string | null; il: number };
   codici?: { code: string; rewards: string }[];
 }
 export interface DaScaricare { id: string; nome: string; sito: string; trad: string }

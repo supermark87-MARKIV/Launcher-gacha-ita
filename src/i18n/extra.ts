@@ -59,6 +59,11 @@ const it = {
   altriElenchi: "Altri elenchi:",
   grazie: "Ringraziamenti",
   grazieHint: "Questo launcher esiste grazie al lavoro di queste persone e di questi siti.",
+  copertina: "Cerca copertina online",
+  altraCopertina: "Prova un'altra copertina",
+  cercoCopertina: "Cerco la copertina…",
+  copertinaMessa: "Copertina aggiunta.",
+  copertinaNo: "Nessuna copertina adatta trovata.",
   trovato: "Link trovato nei dati: lascia vuoto per usarlo.",
 };
 const en: typeof it = {
@@ -119,6 +124,11 @@ const en: typeof it = {
   altriElenchi: "Other lists:",
   grazie: "Thanks",
   grazieHint: "This launcher exists thanks to the work of these people and sites.",
+  copertina: "Find cover online",
+  altraCopertina: "Try another cover",
+  cercoCopertina: "Looking for a cover…",
+  copertinaMessa: "Cover added.",
+  copertinaNo: "No suitable cover found.",
   trovato: "Link found in the data: leave empty to use it.",
 };
 export const useExtra = () => (useLang() === "it" ? it : en);

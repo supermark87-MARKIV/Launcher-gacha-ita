@@ -22,7 +22,10 @@ jobs:
       - run: node scripts/dati.mjs src-tauri/resources/hub.json
       - name: Prova della traduzione e dei dati
         run: node --test scripts/dati.test.mjs
-      - run: npx tauri build --bundles nsis
+      - name: Numero di versione
+        shell: bash
+        run: echo "{\"version\":\"1.0.$GITHUB_RUN_NUMBER\"}" > versione.json
+      - run: npx tauri build --bundles nsis --config versione.json
       - name: Pubblica
         shell: bash
         env:

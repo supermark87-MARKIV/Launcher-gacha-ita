@@ -234,6 +234,7 @@ pub fn run() {
             commands::report_ui_error,
             commands::install_update,
             commands::leggi_pagina,
+            commands::scarica_copertina,
             commands::esamina_traduzione,
             commands::scarica_traduzione,
             commands::applica_traduzione,

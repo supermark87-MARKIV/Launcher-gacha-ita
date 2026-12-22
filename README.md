@@ -33,6 +33,8 @@
 
 Sono già inclusi anche Genshin Impact, Zenless Zone Zero e Arknights: Endfield. Puoi aggiungere qualsiasi altro gioco per PC. Se Gachafeed lo segue, i codici arrivano da soli.
 
+Le copertine mancanti si scaricano da sole dal negozio Steam o dal sito ufficiale. In **Impostazioni → Giochi** puoi provarne un'altra.
+
 ## Schermate
 
 ![Finestra principale: codici e traduzione di Silver Palace](immagini/home.jpg)
@@ -86,6 +88,7 @@ Di Sici29 c'è anche l'app [Gioca in Italiano](https://sici29.github.io/gioca-in
 | [Gachafeed](https://gachafeed.moe/) | Feed pubblico dei codici, letto al massimo ogni 6 ore |
 | [Kitsudock-data](https://github.com/Ertezy/Kitsudock-data) di **Ertezy** (CC BY-SA 4.0) | Codici, banner e video |
 | Wiki Fandom dei giochi (CC BY-SA 3.0) e [endfield.wiki.gg](https://endfield.wiki.gg/) (CC BY-SA 4.0) | Fonti originali di Kitsudock-data |
+| [Steam](https://store.steampowered.com/) e siti ufficiali dei giochi | Copertine, scaricate sul tuo PC e non incluse nel progetto |
 | [Game8](https://game8.co/), [Mobalytics](https://mobalytics.gg/), [NTE Build](https://www.ntebuild.com/codes) | Elenchi per confrontare i codici |
 
 `src-tauri/resources/hub.json` è una versione modificata dei dati di Kitsudock-data, con giochi e codici aggiunti, e resta sotto CC BY-SA 4.0.
