@@ -34,7 +34,9 @@
       "title": "Neverness to Everness",
       "siteUrl": "https://nte.perfectworld.com/en",
       "match": {
-        "steamAppIds": [],
+        "steamAppIds": [
+          4508340
+        ],
         "epicAppNames": [],
         "folderNames": [
           "Neverness to Everness",

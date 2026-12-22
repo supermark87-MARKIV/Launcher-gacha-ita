@@ -3946,3 +3946,5 @@ select.input {
 .code-card.is-redeemed { opacity: 0.6; }
 .extra-box .button, .extra-alert .button { height: 34px; padding: 0 14px; border-radius: var(--r-md); font-size: var(--text-sm); }
 .extra-links { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 13px; font-size: var(--text-sm); color: var(--ink-dim); }
+.extra-search { margin-bottom: 12px; }
+.extra-more .settings-card + .button { margin-top: 12px; }

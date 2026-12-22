@@ -31,7 +31,7 @@
 <img src="immagini/gioco-star-rail.png" width="270" alt="Honkai: Star Rail. Codici automatici, puoi aggiungere il sito di una traduzione">
 </p>
 
-Sono già inclusi anche Genshin Impact, Zenless Zone Zero e Arknights: Endfield. Puoi aggiungere qualsiasi altro gioco per PC. Se Gachafeed lo segue, i codici arrivano da soli.
+Sono già inclusi anche Genshin Impact, Zenless Zone Zero, Arknights: Endfield e **oltre 50 altri gacha per PC**, da Blue Archive a Reverse: 1999: li trovi nell'elenco "Da scaricare", con la ricerca. La lista è in `dati/catalogo.json`. Puoi aggiungere qualsiasi altro gioco per PC. Se Gachafeed lo segue, i codici arrivano da soli.
 
 Le copertine mancanti si scaricano da sole dal negozio Steam o dal sito ufficiale. In **Impostazioni → Giochi** puoi provarne un'altra.
 

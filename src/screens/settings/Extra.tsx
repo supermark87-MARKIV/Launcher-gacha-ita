@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { api } from "../../lib/api";
 import { mettiCopertina } from "../../lib/copertine";
-import { aggiungiLista, giocoPerNome, linkValido, salvaGioco, togliLista, useMio } from "../../lib/mio";
+import { aggiungiLista, giocoPerNome, linkValido, nudo, salvaGioco, togliLista, useMio } from "../../lib/mio";
 import { useT } from "../../i18n";
 import { errorText } from "../../i18n/errors";
 import { useExtra } from "../../i18n/extra";
@@ -102,6 +102,8 @@ export function AltriGiochi({ games, hubGames, onChanged }: { games: GameView[];
   const t = useT();
   const x = useExtra();
   const { lista } = useMio();
+  const [cerca, setCerca] = useState("");
+  const [tutti, setTutti] = useState(false);
   const [aperto, setAperto] = useState(false);
   const [nome, setNome] = useState("");
   const [sito, setSito] = useState("");
@@ -138,9 +140,11 @@ export function AltriGiochi({ games, hubGames, onChanged }: { games: GameView[];
 
   const mancanti = hubGames.filter((h) => h.siteUrl && !games.some((g) => g.contentId === h.id || giocoPerNome({ games: [h] }, g.title)));
   const righe = [
-    ...mancanti.map((h) => ({ id: h.id, nome: h.title, sito: h.siteUrl ?? "", trad: "", mio: false })),
     ...lista.map((g) => ({ ...g, mio: true })),
-  ];
+    ...mancanti.map((h) => ({ id: h.id, nome: h.title, sito: h.siteUrl ?? "", trad: "", mio: false })),
+  ].filter((g) => nudo(g.nome).includes(nudo(cerca)));
+  const vuota = mancanti.length + lista.length === 0;
+  const visibili = tutti || cerca.trim() !== "" ? righe : righe.slice(0, 8);
 
   return (
     <div className="extra-more">
@@ -177,12 +181,16 @@ export function AltriGiochi({ games, hubGames, onChanged }: { games: GameView[];
           </div>
         </div>
       )}
-      {righe.length > 0 && (
+      {!vuota && (
         <>
           <h3 className="extra-title">{x.daScaricare}</h3>
           <p className="settings-hint">{x.daScaricareHint}</p>
+          <div className="extra-search">
+            <Campo nome={x.cercaGioco(mancanti.length + lista.length)} value={cerca} onChange={setCerca} />
+          </div>
+          {righe.length === 0 && <p className="settings-hint">{x.nessunGioco}</p>}
           <div className="settings-card">
-            {righe.map((g) => (
+            {visibili.map((g) => (
               <div key={g.id} className="settings-row">
                 <div className="settings-row-text">
                   <span className="settings-row-title">{g.nome}</span>
@@ -209,6 +217,11 @@ export function AltriGiochi({ games, hubGames, onChanged }: { games: GameView[];
               </div>
             ))}
           </div>
+          {visibili.length < righe.length && (
+            <button type="button" className="button" onClick={() => setTutti(true)}>
+              {x.mostraTutti(righe.length)}
+            </button>
+          )}
         </>
       )}
     </div>

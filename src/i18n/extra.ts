@@ -64,6 +64,9 @@ const it = {
   cercoCopertina: "Cerco la copertina…",
   copertinaMessa: "Copertina aggiunta.",
   copertinaNo: "Nessuna copertina adatta trovata.",
+  cercaGioco: (n: number) => `Cerca tra ${n} giochi`,
+  mostraTutti: (n: number) => `Mostra tutti (${n})`,
+  nessunGioco: "Nessun gioco trovato. Puoi aggiungerlo con il pulsante qui sopra.",
   trovato: "Link trovato nei dati: lascia vuoto per usarlo.",
 };
 const en: typeof it = {
@@ -129,6 +132,9 @@ const en: typeof it = {
   cercoCopertina: "Looking for a cover…",
   copertinaMessa: "Cover added.",
   copertinaNo: "No suitable cover found.",
+  cercaGioco: (n) => `Search ${n} games`,
+  mostraTutti: (n) => `Show all (${n})`,
+  nessunGioco: "No game found. You can add it with the button above.",
   trovato: "Link found in the data: leave empty to use it.",
 };
 export const useExtra = () => (useLang() === "it" ? it : en);
