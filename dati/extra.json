@@ -1,0 +1,246 @@
+{
+  "games": [
+    {
+      "id": "silverpalace",
+      "title": "Silver Palace",
+      "redeemUrl": "https://silverpalace.elementagames.com/special/gift/",
+      "siteUrl": "https://silverpalace.elementagames.com",
+      "match": {
+        "steamAppIds": [],
+        "epicAppNames": [],
+        "folderNames": [
+          "Silver Palace",
+          "SilverPalace"
+        ]
+      },
+      "tradUrl": "https://silverpalacepatchita.it/",
+      "codiciUrl": [
+        {
+          "nome": "Game8",
+          "url": "https://game8.co/games/Silver-Palace/archives/642430"
+        },
+        {
+          "nome": "Mobalytics",
+          "url": "https://mobalytics.gg/gamebase/guides/silver-palace-redeem-codes"
+        },
+        {
+          "nome": "Gachafeed",
+          "url": "https://gachafeed.moe/silverpalace/codes/"
+        }
+      ]
+    },
+    {
+      "id": "nte",
+      "title": "Neverness to Everness",
+      "siteUrl": "https://nte.perfectworld.com/en",
+      "match": {
+        "steamAppIds": [],
+        "epicAppNames": [],
+        "folderNames": [
+          "Neverness to Everness",
+          "NevernessToEverness",
+          "NTE"
+        ]
+      },
+      "tradUrl": "https://github.com/Sici29/NTE-Italian-Translation",
+      "tradFile": {
+        "url": "https://raw.githubusercontent.com/Sici29/NTE-Italian-Translation/{tag}/payload/pakchunk999-Windows_999_P.pak",
+        "nome": "pakchunk999-Windows_999_P.pak",
+        "percorsi": [
+          "Client/WindowsNoEditor/HT/Content/Paks",
+          "HT/Content/Paks"
+        ]
+      },
+      "codiciUrl": [
+        {
+          "nome": "Game8",
+          "url": "https://game8.co/games/Neverness-to-Everness/archives/593718"
+        },
+        {
+          "nome": "Gachafeed",
+          "url": "https://gachafeed.moe/nte/codes/"
+        }
+      ]
+    },
+    {
+      "id": "ananta",
+      "title": "ANANTA",
+      "siteUrl": "https://store.steampowered.com/app/4814120/ANANTA/",
+      "match": {
+        "steamAppIds": [
+          4814120
+        ],
+        "epicAppNames": [],
+        "folderNames": [
+          "ANANTA"
+        ]
+      }
+    },
+    {
+      "id": "aniimo",
+      "title": "Aniimo",
+      "siteUrl": "https://store.steampowered.com/app/4126040/Aniimo/",
+      "tradUrl": "https://sici29.github.io/gioca-in-italiano/aniimo/",
+      "tradGuida": "Provata dall'autore solo con la versione Steam. Chiudi il gioco, scarica l'installer dalla pagina, aprilo e premi Invio. Nel gioco scegli Inglese. Per toglierla usa l'opzione 2. In alternativa la installa l'app Gioca in Italiano.",
+      "match": {
+        "steamAppIds": [
+          4126040
+        ],
+        "epicAppNames": [],
+        "folderNames": [
+          "Aniimo"
+        ]
+      },
+      "tradRepo": "Sici29/Aniimo-Italian-Translation",
+      "codiciUrl": [
+        {
+          "nome": "Game8",
+          "url": "https://game8.co/games/Aniimo/archives/619365"
+        },
+        {
+          "nome": "Mobalytics",
+          "url": "https://mobalytics.gg/gamebase/guides/aniimo-codes"
+        },
+        {
+          "nome": "Gachafeed",
+          "url": "https://gachafeed.moe/aniimo/codes/"
+        }
+      ]
+    },
+    {
+      "id": "hsr",
+      "siteUrl": "https://hsr.hoyoverse.com"
+    },
+    {
+      "id": "genshin",
+      "siteUrl": "https://genshin.hoyoverse.com"
+    },
+    {
+      "id": "zzz",
+      "siteUrl": "https://zenless.hoyoverse.com"
+    },
+    {
+      "id": "wuthering",
+      "siteUrl": "https://wutheringwaves.kurogames.com",
+      "tradUrl": "https://itapatch.it/giochi/wuthering-waves-a59e8ee8",
+      "tradGuida": "Supporta il gioco 3.7.15: controlla sul sito che la tua versione sia compatibile. Serve un account gratuito per scaricare. Chiudi gioco e launcher, estrai lo ZIP e apri Installa.cmd; per toglierla usa Ripristina.cmd."
+    },
+    {
+      "id": "endfield",
+      "siteUrl": "https://endfield.gryphline.com"
+    }
+  ],
+  "codes": [
+    {
+      "gameId": "silverpalace",
+      "code": "SP1214",
+      "rewards": "20.000 Ounce e materiali",
+      "expiresAt": null,
+      "region": "all",
+      "source": "https://game8.co/games/Silver-Palace/archives/642430"
+    },
+    {
+      "gameId": "silverpalace",
+      "code": "SP777",
+      "rewards": "20.000 Ounce e materiali",
+      "expiresAt": null,
+      "region": "all",
+      "source": "https://game8.co/games/Silver-Palace/archives/642430"
+    },
+    {
+      "gameId": "silverpalace",
+      "code": "SP888",
+      "rewards": "20.000 Ounce e materiali",
+      "expiresAt": null,
+      "region": "all",
+      "source": "https://game8.co/games/Silver-Palace/archives/642430"
+    },
+    {
+      "gameId": "silverpalace",
+      "code": "SILVERGIFT",
+      "rewards": "20.000 Ounce e materiali",
+      "expiresAt": null,
+      "region": "all",
+      "source": "https://game8.co/games/Silver-Palace/archives/642430"
+    },
+    {
+      "gameId": "aniimo",
+      "code": "aniimoseason2",
+      "rewards": "200 Glimmer, 2 Vein Essence, 4 Tumbler",
+      "expiresAt": null,
+      "region": "all",
+      "source": "https://gachafeed.moe/aniimo/codes/"
+    },
+    {
+      "gameId": "aniimo",
+      "code": "Aniimo2026",
+      "rewards": "20 Glimmer",
+      "expiresAt": 1798757940,
+      "region": "all",
+      "source": "https://gachafeed.moe/aniimo/codes/",
+      "expiresDayOnly": true
+    },
+    {
+      "gameId": "aniimo",
+      "code": "ANIIMOGIFT",
+      "rewards": "10 Glimmer, 20.000 Credit, 10 Growth Flower, 5 Aniipod Pro",
+      "expiresAt": null,
+      "region": "all",
+      "source": "https://gachafeed.moe/aniimo/codes/"
+    },
+    {
+      "gameId": "nte",
+      "code": "CALLELYMS",
+      "rewards": "Da verificare. 30 Annulith, 20.000 Fons",
+      "expiresAt": null,
+      "region": "all",
+      "source": "https://www.ntebuild.com/codes"
+    },
+    {
+      "gameId": "nte",
+      "code": "COMEBACK",
+      "rewards": "Da verificare. 1 Fabricated Dice",
+      "expiresAt": null,
+      "region": "all",
+      "source": "https://www.ntebuild.com/codes"
+    }
+  ],
+  "news": [
+    {
+      "gameId": "silverpalace",
+      "title": "Regali in posta: personaggio e Motive 5 stelle a scelta, 30 tiri",
+      "url": "https://notebookcheck.net/Silver-Palace-gives-free-5-star-selectors-after-rocky-launch.1485023.0.html",
+      "publishedAt": 1797670800
+    },
+    {
+      "gameId": "wuthering",
+      "title": "Versione 4.0: orario italiano e novità",
+      "url": "https://www.naturalborngamers.it/wuthering-waves-4-0-orario-italia-pre-download/",
+      "publishedAt": 1797843600
+    },
+    {
+      "gameId": "nte",
+      "title": "Versione 1.6: pre-download su PC",
+      "url": "https://neverness.gg/version-1-6-pc-pre-download-available",
+      "publishedAt": 1797843600
+    },
+    {
+      "gameId": "ananta",
+      "title": "Uscita il 15 gennaio 2027, con testi in italiano",
+      "url": "https://www.mmo.it/index.php/2026/08/27/ananta-tradotto-italiano-data-lancio/",
+      "publishedAt": 1787824800
+    },
+    {
+      "gameId": "hsr",
+      "title": "Versione 4.8: collaborazione con Zenless Zone Zero",
+      "url": "https://www.techgaming.it/honkai-star-rail-4-8-aggiornamento-novita-astra-yao/",
+      "publishedAt": 1797066000
+    },
+    {
+      "gameId": "aniimo",
+      "title": "Codici della Stagione 2",
+      "url": "https://www.onemorecatch.site/aniimo-codes-how-to-redeem-gift-codes-redemption/",
+      "publishedAt": 1796860800
+    }
+  ]
+}

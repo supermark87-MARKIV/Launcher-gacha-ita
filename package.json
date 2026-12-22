@@ -1,0 +1,38 @@
+{
+  "name": "kitsudock",
+  "private": true,
+  "version": "0.1.8",
+  "description": "Free Windows launcher for gacha games with promo codes, banners and videos",
+  "license": "MIT",
+  "author": "Ertezy",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ertezy/Kitsudock"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "vitest run",
+    "update-hub": "node scripts/update-bundled-hub.mjs",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@fontsource-variable/golos-text": "^5.3.0",
+    "@tauri-apps/api": "^2.12.0",
+    "@tauri-apps/plugin-clipboard-manager": "^2.4.0",
+    "@tauri-apps/plugin-dialog": "^2.8.0",
+    "@tauri-apps/plugin-opener": "^2.7.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.9"
+  }
+}
