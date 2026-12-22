@@ -1,0 +1,28 @@
+name: Controlla copertine
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/copertine.yml']
+permissions:
+  contents: read
+jobs:
+  copertine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          cat > a.mjs <<'J'
+          const h={'User-Agent':'ureq/2.12.1'};
+          const g=async(u,o={})=>{try{return await fetch(u,{headers:h,signal:AbortSignal.timeout(20000),...o})}catch(e){return{status:'ERR '+e.message,text:async()=>'',json:async()=>({}),headers:new Headers()}}};
+          const img=async u=>{const r=await g(u);console.log('   ',r.status,r.headers.get('content-type'),r.headers.get('content-length'),u)};
+          for(const t of['Wuthering Waves','Neverness to Everness','ANANTA','Aniimo','Silver Palace','Honkai: Star Rail','Zenless Zone Zero','Arknights: Endfield','Genshin Impact']){
+            const r=await g('https://store.steampowered.com/api/storesearch/?l=italian&cc=IT&term='+encodeURIComponent(t));
+            const j=await r.json().catch(()=>({}));console.log('##',t,r.status,(j.items||[]).slice(0,4).map(i=>i.id+':'+i.name).join(' | '));
+            const n=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');const it=(j.items||[]).find(i=>n(i.name)===n(t));
+            if(it){await img(`https://cdn.cloudflare.steamstatic.com/steam/apps/${it.id}/library_hero.jpg`);const d=(await(await g('https://store.steampowered.com/api/appdetails?l=italian&appids='+it.id)).json().catch(()=>({})))[it.id]?.data;if(d){await img(d.screenshots?.[0]?.path_full);await img(d.background_raw);await img(d.header_image)}}
+          }
+          for(const u of['https://silverpalace.elementagames.com','https://nte.perfectworld.com/en','https://wutheringwaves.kurogames.com','https://hsr.hoyoverse.com','https://zenless.hoyoverse.com','https://endfield.gryphline.com','https://store.epicgames.com/en-US/p/silver-palace']){
+            const r=await g(u);const x=await r.text();const m=[...x.matchAll(/<meta[^>]+(?:og:image|twitter:image)[^>]*>/gi)].map(m=>/content=["']([^"']+)/i.exec(m[0])?.[1]);console.log('@@',u,r.status,x.length,m.join(' '));for(const i of new Set(m.filter(Boolean)))await img(new URL(i,u).href)
+          }
+          J
+          node a.mjs

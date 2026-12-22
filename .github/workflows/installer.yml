@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore: ['*.md', 'immagini/**', '.github/workflows/prove.yml', '.github/workflows/fonti.yml']
+    paths-ignore: ['*.md', 'immagini/**', '.github/workflows/prove.yml', '.github/workflows/fonti.yml', '.github/workflows/copertine.yml']
 permissions:
   contents: write
 jobs:
