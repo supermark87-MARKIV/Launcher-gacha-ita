@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dayMonth, plural, relativeDays } from "./format";
 import { en } from "./en";
+import { it as ita } from "./it";
 import { ja } from "./ja";
 import { ko } from "./ko";
 import { ru } from "./ru";
@@ -8,7 +9,7 @@ import { zh } from "./zh";
 import { asLang, currentLang, currentT, dictionary, setLanguage, subscribeLanguage, systemLang } from "./index";
 import { LANGS } from "./native";
 
-const ALL = { en, ru, zh, ja, ko };
+const ALL = { en, ru, zh, ja, ko, it: ita };
 
 /** Форма словаря: те же поля, функции на тех же местах. */
 function shape(value: unknown): unknown {
@@ -28,7 +29,7 @@ afterEach(() => setLanguage("en"));
 
 describe("словари", () => {
   it("каждый словарь повторяет форму английского", () => {
-    for (const dict of [ru, zh, ja, ko]) expect(shape(dict)).toEqual(shape(en));
+    for (const dict of [ru, zh, ja, ko, ita]) expect(shape(dict)).toEqual(shape(en));
   });
 
   it("словарь есть у каждого языка из списка", () => {
