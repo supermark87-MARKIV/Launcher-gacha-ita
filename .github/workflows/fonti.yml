@@ -1,0 +1,28 @@
+name: Controlla fonti
+# Verifica che i siti letti dal launcher rispondano a un programma.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/fonti.yml']
+permissions:
+  contents: read
+jobs:
+  fonti:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          v() { curl -sL -m 20 -A 'ureq/2.12.1' -o /tmp/x -w "%{http_code} %{size_download} $1\n" "$1"; }
+          v https://gachafeed.moe/codes.xml
+          grep -oE '<title>[^<]*(Silver Palace|Aniimo|Neverness)[^<]*</title>' /tmp/x | head -12
+          grep -m1 -A8 '<item>' /tmp/x | head -c 900; echo
+          v https://silverpalacepatchita.it/
+          sed 's/<[^>]*>/ /g' /tmp/x | grep -oE '([0-9]+\.){3}[0-9]+|v[0-9]+\.[0-9]+\.[0-9]+' | sort -V | uniq | tail -5
+          v https://itapatch.it/giochi/wuthering-waves-a59e8ee8
+          sed 's/<[^>]*>/ /g' /tmp/x | grep -oE '[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?' | sort -V | uniq | tail -6
+          v https://api.github.com/repos/Sici29/NTE-Italian-Translation/releases/latest
+          grep -E '"tag_name"|browser_download' /tmp/x
+          v https://api.github.com/repos/Sici29/Aniimo-Italian-Translation/releases/latest
+          grep '"tag_name"' /tmp/x
+          v https://raw.githubusercontent.com/Sici29/NTE-Italian-Translation/v1.5/payload/pakchunk999-Windows_999_P.pak
+          v https://ertezy.github.io/Kitsudock-data/hub.json
