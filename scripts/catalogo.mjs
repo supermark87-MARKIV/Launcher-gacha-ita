@@ -1,0 +1,22 @@
+// Verifica i gacha per PC su Steam (Italia) o sul sito ufficiale e stampa dati/catalogo.json.
+const NOMI = `The Seven Deadly Sins: Origin|Persona5: The Phantom X|Girls' Frontline 2: Exilium|Limbus Company|Action Taimanin|Sword of Convallaria|Tower of Fantasy|Blue Archive|Morimens|Etheria: Restart|Infinity Nikki|Snowbreak: Containment Zone|Reverse: 1999|Granblue Fantasy|Wizardry Variants Daphne|Punishing: Gray Raven|The Eminence in Shadow: Master of Garden|Summoners War|Summoners War: Chronicles|MONGIL: STAR DIVE|Ash Echoes Global|Madoka Magica Magia Exedra|Umamusume: Pretty Derby|Honkai Impact 3rd|KAIJU NO. 8 THE GAME|Heaven Burns Red|ANOTHER EDEN|BLEACH Brave Souls|BLEACH: Soul Resonance|Mahjong Soul|Stella Sora|Girls' Frontline|MementoMori|CounterSide|LAST CLOUDIA|Goddess of Victory: NIKKE|Brown Dust 2|Arknights|Chaos Zero Nightmare|StarSavior|Watcher of Realms|Trickcal: Chibi Go|NU: Carnival|Epic Seven|Azur Lane|Sword x Staff|Lost Sword|Path to Nowhere|Horizon Walker|Astrae Oratio|Azur Promilia|Resonance Solstice|Echocalypse: The Scarlet Covenant|Eternal Return|Petit Planet|Where Winds Meet|Haze Reverb|Crystal of Atlan|OverField|FINAL FANTASY VII EVER CRISIS|Duet Night Abyss|Blue Protocol: Star Resonance|Aether Gazer|Outerplane|Dragon Ball Z Dokkan Battle|DRAGON BALL GEKISHIN SQUADRA|SD Gundam G Generation ETERNAL|Seven Knights Re:BIRTH|Tribe Nine|RAID: Shadow Legends|AFK Journey|Solo Leveling:ARISE|Black Beacon|Phantom Blade: Executioners|Once Human|Destiny: Rising|Ragnarok X: Next Generation|Destiny Child|Alchemy Stars|Neural Cloud|Eversoul|Cherry Tale|King's Raid|Guardian Tales|Cookie Run: Kingdom|Octopath Traveler: Champions of the Continent|Another Eidos|Cross Core|XXL WOOFIA|Honor of Kings: World|Varsapura|Honkai: Nexus Anima|Shadowverse: Worlds Beyond|Yu-Gi-Oh! Master Duel|Ark Re:Code|Dolls' Frontline|Browndust II|Artery Gear: Fusion|Langrisser Mobile|Revived Witch|Tower of God: New World|The Seven Deadly Sins: Grand Cross|ONE PUNCH MAN: WORLD|Fate/EXTELLA`.split("|");
+const SITI = {"Goddess of Victory: NIKKE":"https://nikke-en.com/","Brown Dust 2":"https://www.browndust2.com/","Arknights":"https://www.arknights.global/","Punishing: Gray Raven":"https://pgr.kurogame.net/","Infinity Nikki":"https://infinitynikki.infoldgames.com/en/home","Epic Seven":"https://epic7.onstove.com/en","Path to Nowhere":"https://ptn.aisnogames.com/en-EN/home","Reverse: 1999":"https://re1999.bluepoch.com/en/home/","Stella Sora":"https://stellasora.global/","Chaos Zero Nightmare":"https://chaoszeronightmare.onstove.com/en","Petit Planet":"https://planet.hoyoverse.com/","Honkai Impact 3rd":"https://honkaiimpact3.hoyoverse.com/","Aether Gazer":"https://aethergazer.com/","Azur Promilia":"https://azurpromilia.manjuu.com/","RAID: Shadow Legends":"https://raidshadowlegends.com/","AFK Journey":"https://afkjourney.farlightgames.com/","Duet Night Abyss":"https://duetnightabyss.dna-panstudio.com/","Blue Archive":"https://bluearchive.nexon.com/","Honkai: Nexus Anima":"https://hna.hoyoverse.com/","Limbus Company":"https://limbuscompany.com/","Etheria: Restart":"https://etheria.xd.com/","Tower of Fantasy":"https://www.toweroffantasy-global.com/","Snowbreak: Containment Zone":"https://snowbreak.amazingseasun.com/","Eternal Return":"https://playeternalreturn.com/","Solo Leveling:ARISE":"https://sololeveling.netmarble.com/en"};
+const n = (s) => s.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
+const get = async (u) => { try { return await fetch(u, { headers: { "User-Agent": "Mozilla/5.0 LauncherGacha" }, signal: AbortSignal.timeout(20000) }); } catch { return null; } };
+const attesa = (ms) => new Promise((r) => setTimeout(r, ms));
+const out = [];
+for (const nome of NOMI) {
+  const r = await get(`https://store.steampowered.com/api/storesearch/?l=italian&cc=IT&term=${encodeURIComponent(nome)}`);
+  const voci = r?.ok ? ((await r.json()).items ?? []) : [];
+  const v = voci.find((i) => n(i.name) === n(nome)) ?? voci.find((i) => n(i.name.slice(i.name.indexOf(":") + 1)) === n(nome));
+  const g = { title: nome };
+  if (v && v.platforms?.windows !== false) {
+    g.steam = v.id;
+    if (v.name !== nome) g.alias = v.name;
+  }
+  if (SITI[nome]) { const s = await get(SITI[nome]); if (s?.ok) g.site = SITI[nome]; else console.log("SITO", nome, s?.status); }
+  console.log(g.steam || g.site ? "OK " + JSON.stringify(g) : `NO ${nome} | ${voci.slice(0, 3).map((i) => i.id + ":" + i.name).join(" ; ")}`);
+  if (g.steam || g.site) out.push(g);
+  await attesa(400);
+}
+console.log("TOTALE", out.length);
